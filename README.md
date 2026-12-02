@@ -1,30 +1,46 @@
-# mcic-informatic-figures
+<p align="center"><img src="docs/assets/banner.svg" width="100%" alt="Geometric Figures: A Java class hierarchy for 2D shapes, with UML"></p>
 
-Ejercicio de POO en Java — modelado de figuras geométricas con jerarquía de clases y diagrama UML.
+An object-oriented programming exercise in Java: a class hierarchy for 2D geometric figures, with its UML class diagram. Made in May 2026 as coursework for the MSc in Information and Communication Sciences (MCIC) at Universidad Distrital Francisco José de Caldas.
 
-## Clases
+> **Status:** finished in 2026. Kept as an archive; not maintained.
 
-| Clase | Tipo | Descripción |
-|-------|------|-------------|
-| `Punto` | Clase | Coordenada 2D (x, y). Calcula distancia a otro punto. |
-| `Linea` | Clase | Polilínea de 2 o más puntos. Calcula longitud total. |
-| `Poligono` | Abstracta | Base para figuras cerradas. Define `getArea()` y `getPerimetro()`. |
-| `Circulo` | extiende `Poligono` | Centro (Punto) + radio. |
-| `Triangulo` | extiende `Poligono` | 3 vértices. Área por fórmula de Herón. Acepta 3 `Punto`s o 3 `Linea`s conectadas. |
-| `PoligonoConvexo` | extiende `Poligono` | N vértices (mín. 3). Área por triangulación desde el vértice 0. |
+## What it does
 
-## Diagrama de clases
+| Class | Kind | What it does |
+|---|---|---|
+| `Punto` | class | 2D point (x, y); distance to another point |
+| `Linea` | class | polyline of two or more points; total length |
+| `Poligono` | abstract | base for closed figures; declares `getArea()` and `getPerimetro()` |
+| `Circulo` | extends `Poligono` | centre point and radius |
+| `Triangulo` | extends `Poligono` | three vertices; area by Heron's formula; built from 3 points or 3 connected lines |
+| `PoligonoConvexo` | extends `Poligono` | three or more vertices; area by triangulation from vertex 0 |
 
-El archivo `diagrama-clases.drawio` contiene el diagrama UML completo. Abrilo en [draw.io](https://app.diagrams.net) con **File → Open from → Device**.
+`Main` prints each figure and its measures, building them first from points and then a triangle from three connected lines.
 
-## Ejecutar
+## Stack
 
-Requiere NetBeans con Maven. Abrí el proyecto y ejecutá con **Run Project**.
+Java (Maven, `maven.compiler.release` 25) · draw.io for the UML diagram
+
+## Run it
+
+Untested since 2026. The original README runs it from NetBeans with **Run Project**. With Maven alone:
+
+```bash
+mvn compile exec:java
+```
+
+The class diagram is in `clases.drawio` (open it at [app.diagrams.net](https://app.diagrams.net)) and exported in `clases.pdf`.
+
+## Structure
 
 ```
-src/main/java/com/mycompany/figuras/Main.java  ← punto de entrada
+src/main/java/com/mycompany/figuras/   the seven classes, Main is the entry point
+clases.drawio                          UML class diagram
+clases.pdf                             diagram exported to PDF
+pom.xml                                Maven build
+target/                                compiled classes, committed by mistake
 ```
 
-El `Main` demuestra dos enfoques:
-- Construir figuras desde `Punto`s directamente
-- Construir un `Triangulo` desde 3 `Linea`s conectadas
+## Credits
+
+Carlos Mora.
